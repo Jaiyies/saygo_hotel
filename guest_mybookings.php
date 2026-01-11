@@ -54,7 +54,7 @@ $reservations_result->data_seek(0); // Reset again for display
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Bookings - NAROCAFRA HOTEL</title>
+    <title>My Bookings - SAYGO HOTEL</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -798,7 +798,7 @@ $reservations_result->data_seek(0); // Reset again for display
         <!-- Footer Note -->
         <div class="footer-note">
             <p>Need assistance? <a href="guest_customersupport.php">Contact our support team</a> • Available 24/7</p>
-            <p>© <?php echo date('Y'); ?> NAROCAFRA HOTEL. All rights reserved.</p>
+            <p>© <?php echo date('Y'); ?> SAYGO HOTEL. All rights reserved.</p>
         </div>
     </div>
 

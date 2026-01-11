@@ -128,7 +128,7 @@ $active_reservations = $conn->query("SELECT COUNT(*) as count FROM reservations 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings - NAROCAFRA HOTEL</title>
+    <title>Settings - SAYGO HOTEL</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -565,7 +565,7 @@ $active_reservations = $conn->query("SELECT COUNT(*) as count FROM reservations 
         <!-- Sidebar -->
         <div class="sidebar">
             <div class="logo">
-                <h2><i class="fas fa-hotel"></i> NAROCAFRA</h2>
+                <h2><i class="fas fa-hotel"></i> SAYGO</h2>
                 <p>Hotel Management System</p>
             </div>
             
@@ -728,7 +728,7 @@ $active_reservations = $conn->query("SELECT COUNT(*) as count FROM reservations 
                             <div class="form-group">
                                 <label for="hotel_name" class="required">Hotel Name</label>
                                 <input type="text" class="form-control" id="hotel_name" name="hotel_name" 
-                                       value="<?php echo htmlspecialchars($settings['hotel_name'] ?? 'NAROCAFRA HOTEL'); ?>" required>
+                                       value="<?php echo htmlspecialchars($settings['hotel_name'] ?? 'SAYGO HOTEL'); ?>" required>
                             </div>
                         </div>
                         
@@ -893,7 +893,7 @@ $active_reservations = $conn->query("SELECT COUNT(*) as count FROM reservations 
     
     function loadDefaultSettings() {
         if (confirm('Load default settings? This will reset all custom values.')) {
-            document.getElementById('hotel_name').value = 'NAROCAFRA HOTEL';
+            document.getElementById('hotel_name').value = 'SAYGO HOTEL';
             document.getElementById('check_in_time').value = '14:00';
             document.getElementById('check_out_time').value = '12:00';
             document.getElementById('max_guests').value = '4';

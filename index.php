@@ -59,13 +59,13 @@ $conn->close();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAROCAFRA HOTEL - Premium Accommodations</title>
-    <meta name="description" content="Experience premium luxury at Narocafra Hotel with exquisite suites, spa facilities, and fine dining. Book your exceptional stay today.">
-    <meta name="keywords" content="premium hotel, Narocafra, luxury suites, Manila hotel, fine dining, booking">
-    <meta property="og:title" content="NAROCAFRA HOTEL - Premium Accommodations">
+    <title>SAYGO HOTEL - Premium Accommodations</title>
+    <meta name="description" content="Experience premium luxury at SAYGO HOTEL with exquisite suites, spa facilities, and fine dining. Book your exceptional stay today.">
+    <meta name="keywords" content="premium hotel, SAYGO, luxury suites, Manila hotel, fine dining, booking">
+    <meta property="og:title" content="SAYGO HOTEL - Premium Accommodations">
     <meta property="og:description" content="Enjoy exquisite suites, fine dining, and world-class amenities in the heart of Manila.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80">
-    <meta property="og:url" content="https://narocafrahotel.com">
+    <meta property="og:url" content="https://saygohotel.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -988,7 +988,7 @@ $conn->close();
         <div class="container nav-container">
             <a href="#" class="logo">
                 <i class="fas fa-hotel"></i>
-                NAROCAFRA HOTEL
+                SAYGO HOTEL
             </a>
             
             <button class="mobile-menu-btn">
@@ -1050,7 +1050,7 @@ $conn->close();
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container hero-content">
-            <h1>Experience Narocafra Hotel.</h1>
+            <h1>Experience Saygo Hotel.</h1>
             <p>Enjoy exceptional service and a stay crafted just for you. Your perfect stay awaits.</p>
             <a href="#rooms" class="btn-primary">Explore Rooms</a>
         </div>
@@ -1159,7 +1159,7 @@ $conn->close();
                             <i class="fas fa-envelope" style="color: white; font-size: 20px;"></i>
                         </div>
                         <h3 style="color: var(--primary); margin-bottom: 10px;">Email</h3>
-                        <p>info@narocafrahotel.com</p>
+                        <p>info@saygohotel.com</p>
                     </div>
                 </div>
                 
@@ -1175,7 +1175,7 @@ $conn->close();
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>NAROCAFRA HOTEL</h3>
+                    <h3>SAYGO HOTEL</h3>
                     <p>Experience luxury redefined. Book your stay with us for an unforgettable experience.</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1200,13 +1200,13 @@ $conn->close();
                     <ul class="footer-links">
                         <li><i class="fas fa-map-marker-alt"></i> Col E, De Leon Parañque City, Metro Manila</li>
                         <li><i class="fas fa-phone"></i> +63 123 456 7890</li>
-                        <li><i class="fas fa-envelope"></i> info@narocafrahotel.com</li>
+                        <li><i class="fas fa-envelope"></i> info@saygohotel.com</li>
                     </ul>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> NAROCAFRA HOTEL. All rights reserved.<?php echo count($rooms); ?></p>
+                <p>&copy; <?php echo date('Y'); ?> SAYGO HOTEL. All rights reserved.<?php echo count($rooms); ?></p>
             </div>
         </div>
     </footer>
@@ -1939,7 +1939,7 @@ function validateAdminRegistration(formData) {
     if (!securityKey) {
         showError('securityKeyError', 'Security key is required');
         isValid = false;
-    } else if (securityKey !== 'NAROCAFRA_ADMIN_2024') { // Change this to your desired security key
+    } else if (securityKey !== 'SAYGO_ADMIN_2024') { // Change this to your desired security key
         showError('securityKeyError', 'Invalid security key');
         isValid = false;
     }

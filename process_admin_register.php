@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     
     // Security key validation - CHANGE THIS TO YOUR DESIRED KEY
-    $valid_security_key = 'NAROCAFRA_ADMIN_2024';
+    $valid_security_key = 'SAYGO_ADMIN_2024';
     if ($security_key !== $valid_security_key) {
         $errors['security_key'] = 'Invalid security key';
     }

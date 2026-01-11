@@ -55,17 +55,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_ticket'])) {
         $to = $guest['email'];
         $email_subject = "Support Ticket Created: " . $subject;
         $email_message = "Dear " . $guest['name'] . ",\n\n";
-        $email_message .= "Thank you for contacting NAROCAFRA HOTEL Support.\n";
+        $email_message .= "Thank you for contacting SAYGO HOTEL Support.\n";
         $email_message .= "We have received your support ticket with the following details:\n\n";
         $email_message .= "Subject: " . $subject . "\n";
         $email_message .= "Category: " . $category . "\n";
         $email_message .= "Priority: " . $priority . "\n";
         $email_message .= "Message: " . $message . "\n\n";
         $email_message .= "Our team will review your request and respond within 24 hours.\n\n";
-        $email_message .= "Best regards,\nNAROCAFRA HOTEL Support Team";
+        $email_message .= "Best regards,\nSAYGO HOTEL Support Team";
         
-        $headers = "From: support@narocafrahotel.com\r\n";
-        $headers .= "Reply-To: support@narocafrahotel.com\r\n";
+        $headers = "From: support@saygohotel.com\r\n";
+        $headers .= "Reply-To: support@saygohotel.com\r\n";
         
         // Uncomment to send actual email
         // mail($to, $email_subject, $email_message, $headers);
@@ -95,7 +95,7 @@ if ($table_exists) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Support - NAROCAFRA HOTEL</title>
+    <title>Customer Support - SAYGO HOTEL</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -790,8 +790,8 @@ if ($table_exists) {
                             </div>
                             <h4>Email Support</h4>
                             <p>Response within 24 hours</p>
-                            <a href="mailto:support@narocafrahotel.com" class="contact-link">
-                                <i class="fas fa-envelope"></i> support@narocafrahotel.com
+                            <a href="mailto:support@saygohotel.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> support@saygohotel.com
                             </a>
                         </div>
                         

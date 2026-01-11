@@ -1,11 +1,11 @@
 <?php
 // db.php
 $servername = "localhost";
-$username = "root";
-$password = "C@ryll025";
-$dbname = "narocafra_db";
+$username   = "root";
+$password   = "";          // no password in XAMPP
+$dbname     = "SAYGO";     // new database name
 
-// Create connection
+// Create connection (MySQLi)
 $conn = new mysqli($servername, $username, $password, $dbname);
 
 // Check connection
@@ -17,10 +17,10 @@ if ($conn->connect_error) {
 date_default_timezone_set('Asia/Manila');
 
 class Database {
-    private $host = "localhost";
-    private $db_name = "narocafra_db";
+    private $host     = "localhost";
+    private $db_name  = "SAYGO";   // updated database name
     private $username = "root";
-    private $password = "C@ryll025";
+    private $password = "";        // no password in XAMPP
     private $conn;
 
     public function getConnection() {
@@ -43,4 +43,3 @@ class Database {
     }
 }
 ?>
-
