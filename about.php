@@ -21,10 +21,10 @@ $conn->close();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - NAROCAFRA HOTEL</title>
-    <meta name="description" content="Learn about Narocafra Hotel's history, mission, and commitment to luxury hospitality.">
-    <meta name="keywords" content="about Narocafra Hotel, luxury hotel story, hotel mission, hospitality excellence">
-    <meta property="og:title" content="About Us - NAROCAFRA HOTEL">
+    <title>About Us - SAYGO HOTEL</title>
+    <meta name="description" content="Learn about SAYGO HOTEL's history, mission, and commitment to luxury hospitality.">
+    <meta name="keywords" content="about SAYGO HOTEL, luxury hotel story, hotel mission, hospitality excellence">
+    <meta property="og:title" content="About Us - SAYGO HOTEL">
     <meta property="og:description" content="Discover our story of luxury, excellence, and commitment to creating unforgettable experiences.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80">
     <meta property="og:url" content="https://yourwebsite.com/about.php">
@@ -647,7 +647,7 @@ $conn->close();
         <div class="container nav-container">
             <a href="index.php" class="logo">
                 <i class="fas fa-hotel"></i>
-                NAROCAFRA HOTEL
+                SAYGO HOTEL
             </a>
             
             <button class="mobile-menu-btn">
@@ -705,13 +705,13 @@ $conn->close();
             <section class="our-story">
                 <div class="story-content">
                     <div class="story-text">
-                        <h3>Welcome to Narocafra Hotel</h3>
-                        <p>Narocafra Hotel is a space where calm meets comfort. Designed with a soft, modern aesthetic, our hotel offers a relaxing escape from the busy rhythm of the city.</p>
+                        <h3>Welcome to Saygo Hotel</h3>
+                        <p>Saygo Hotel is a space where calm meets comfort. Designed with a soft, modern aesthetic, our hotel offers a relaxing escape from the busy rhythm of the city.</p>
                         <p>Every corner is thoughtfully styled to create a peaceful and cozy atmosphere clean lines, warm tones, and subtle details that invite guests to slow down and feel at ease. Our approach to hospitality is simple: comfort, balance, and genuine care..</p>
-                        <p>At Narocafra Hotel, we believe that a beautiful space creates a beautiful experience quiet, effortless, and memorable.</p>
+                        <p>At Saygo Hotel, we believe that a beautiful space creates a beautiful experience quiet, effortless, and memorable.</p>
                     </div>
                     <div class="story-image">
-                        <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&fit=crop&w=800&q=80" alt="Narocafra Hotel Lobby">
+                        <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&fit=crop&w=800&q=80" alt="Saygo Hotel Lobby">
                     </div>
                 </div>
             </section>
@@ -791,7 +791,7 @@ $conn->close();
             <section class="cta-section">
                 <div class="container">
                     <div class="cta-content">
-                        <h2>Experience Narocafra Luxury</h2>
+                        <h2>Experience Saygo Luxury</h2>
                         <p>Join us for an unforgettable stay where every moment is crafted with care and excellence. Book your luxury experience today.</p>
                         <a href="index.php#rooms" class="btn-primary">View Our Rooms</a>
                         <a href="index.php#contact" class="btn-secondary">Contact Us</a>
@@ -806,7 +806,7 @@ $conn->close();
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>NAROCAFRA HOTEL</h3>
+                    <h3>SAYGO HOTEL</h3>
                     <p>Experience luxury redefined. Book your stay with us for an unforgettable experience.</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -831,13 +831,13 @@ $conn->close();
                     <ul class="footer-links">
                         <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Street, Manila</li>
                         <li><i class="fas fa-phone"></i> +63 123 456 7890</li>
-                        <li><i class="fas fa-envelope"></i> info@narocafrahotel.com</li>
+                        <li><i class="fas fa-envelope"></i> info@saygohotel.com</li>
                     </ul>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> NAROCAFRA HOTEL. All rights reserved.</p>
+                <p>&copy; <?php echo date('Y'); ?> SAYGO HOTEL. All rights reserved.</p>
             </div>
         </div>
     </footer>
