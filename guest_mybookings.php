@@ -1,5 +1,5 @@
 <?php
-// guest_mybookings.php
+// guest_mybookings.php - FIXED VERSION WITH ERROR CHECKING
 session_start();
 if (!isset($_SESSION['user_type']) || $_SESSION['user_type'] !== 'guest') {
     header("Location: index.php");
@@ -10,43 +10,49 @@ include 'db.php';
 
 $guest_id = $_SESSION['user_id'];
 
-// Get guest details
+// Get guest details - WITH ERROR CHECKING
 $guest_sql = "SELECT * FROM guests WHERE id = ?";
 $stmt = $conn->prepare($guest_sql);
+if (!$stmt) {
+    die("SQL Error in guest query: " . $conn->error);
+}
 $stmt->bind_param("i", $guest_id);
 $stmt->execute();
 $guest_result = $stmt->get_result();
 $guest = $guest_result->fetch_assoc();
 
-// Get all guest reservations with complete details
-$reservations_sql = "SELECT r.*, rm.room_name, rm.room_type, rm.price, rm.capacity, rm.image,
-                     DATEDIFF(r.check_out, r.check_in) as nights,
-                     (rm.price * DATEDIFF(r.check_out, r.check_in)) as total_amount,
-                     r.cancellation_fee
+// Get all guest reservations - SIMPLE QUERY WITHOUT MISSING COLUMNS
+$reservations_sql = "SELECT r.*, rm.room_name, rm.room_type, rm.price 
                      FROM reservations r 
                      JOIN rooms rm ON r.room_id = rm.id 
                      WHERE r.guest_id = ? 
                      ORDER BY r.check_in DESC";
+
 $stmt2 = $conn->prepare($reservations_sql);
+if (!$stmt2) {
+    die("SQL Error in reservations query: " . $conn->error);
+}
 $stmt2->bind_param("i", $guest_id);
 $stmt2->execute();
 $reservations_result = $stmt2->get_result();
 
-// Count reservations by status
+// Count reservations
 $total_bookings = $reservations_result->num_rows;
 
-// Reset pointer to count statuses
+// Count by status
 $reservations_result->data_seek(0);
-$pending_count = $confirmed_count = $cancelled_count = $completed_count = 0;
+$pending_count = $confirmed_count = $cancelled_count = $checked_in_count = $checked_out_count = 0;
 while($row = $reservations_result->fetch_assoc()) {
-    switch(strtolower($row['status'])) {
+    $status = strtolower($row['status']);
+    switch($status) {
         case 'pending': $pending_count++; break;
         case 'confirmed': $confirmed_count++; break;
         case 'cancelled': $cancelled_count++; break;
-        case 'completed': $completed_count++; break;
+        case 'checked_in': $checked_in_count++; break;
+        case 'checked_out': $checked_out_count++; break;
     }
 }
-$reservations_result->data_seek(0); // Reset again for display
+$reservations_result->data_seek(0);
 ?>
 
 <!DOCTYPE html>
@@ -407,31 +413,26 @@ $reservations_result->data_seek(0); // Reset again for display
             color: #721c24; 
             border: 1px solid #f5c6cb;
         }
-        .completed { 
+        .checked_in { 
+            background: linear-gradient(135deg, #cce5ff, #b3d7ff); 
+            color: #004085; 
+            border: 1px solid #b3d7ff;
+        }
+        .checked_out { 
             background: linear-gradient(135deg, #d1ecf1, #bee5eb); 
             color: #0c5460; 
             border: 1px solid #bee5eb;
         }
 
-        /* Colorful Action Buttons */
+        /* Action Buttons */
         .action-btns {
             display: flex;
             gap: 10px;
-        }
-
-        /* Add cancellation fee styling */
-        .cancellation-fee-badge {
-            font-size: 11px;
-            color: #e74c3c;
-            background: #f8d7da;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-top: 5px;
-            display: inline-block;
+            flex-wrap: wrap;
         }
 
         .action-btn {
-            padding: 10px 18px;
+            padding: 8px 15px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
@@ -439,12 +440,21 @@ $reservations_result->data_seek(0); // Reset again for display
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: 14px;
+            gap: 6px;
+            font-size: 13px;
             transition: all 0.3s;
-            min-width: 100px;
-            justify-content: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(12, 36, 97, 0.3);
         }
 
         .btn-cancel {
@@ -455,7 +465,18 @@ $reservations_result->data_seek(0); // Reset again for display
         .btn-cancel:hover {
             background: linear-gradient(135deg, #c0392b, var(--danger));
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.3);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-pay {
+            background: linear-gradient(135deg, var(--success), #219653);
+            color: white;
+        }
+
+        .btn-pay:hover {
+            background: linear-gradient(135deg, #219653, var(--success));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3);
         }
 
         /* No Bookings */
@@ -618,22 +639,6 @@ $reservations_result->data_seek(0); // Reset again for display
                 padding: 25px 15px;
             }
         }
-
-        /* Animation */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .stat-card, .main-content {
-            animation: fadeIn 0.6s ease-out;
-        }
     </style>
 </head>
 <body>
@@ -648,7 +653,7 @@ $reservations_result->data_seek(0); // Reset again for display
                 <a href="guest_dashboard.php" class="btn btn-primary">
                     <i class="fas fa-arrow-left"></i> Back to Dashboard
                 </a>
-                <a href="index.php" class="btn btn-outline">
+                <a href="guest_dashboard.php" class="btn btn-outline">
                     <i class="fas fa-bed"></i> Book New Room
                 </a>
             </div>
@@ -707,8 +712,8 @@ $reservations_result->data_seek(0); // Reset again for display
                 <button class="filter-btn" onclick="filterBookings('cancelled')">
                     <i class="fas fa-times-circle"></i> Cancelled
                 </button>
-                <button class="filter-btn" onclick="filterBookings('completed')">
-                    <i class="fas fa-calendar-check"></i> Completed
+                <button class="filter-btn" onclick="filterBookings('checked_in')">
+                    <i class="fas fa-sign-in-alt"></i> Checked In
                 </button>
             </div>
             
@@ -729,11 +734,16 @@ $reservations_result->data_seek(0); // Reset again for display
                     </thead>
                     <tbody>
                         <?php while($booking = $reservations_result->fetch_assoc()): 
-                            $nights = $booking['nights'] ?: 1;
-                            $total = $booking['total_amount'] ?: $booking['price'] * $nights;
+                            // Calculate nights and total
+                            $check_in = new DateTime($booking['check_in']);
+                            $check_out = new DateTime($booking['check_out']);
+                            $nights = $check_in->diff($check_out)->days;
+                            $total = $nights * $booking['price'];
+                            
                             $status_class = strtolower($booking['status']);
-                            $room_image = !empty($booking['image']) ? htmlspecialchars($booking['image']) : 
-                                'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400&h=300&fit=crop';
+                            
+                            // Determine which actions to show
+                            $show_cancel = ($status_class === 'pending' || $status_class === 'confirmed');
                         ?>
                         <tr class="booking-row" data-status="<?php echo $status_class; ?>">
                             <td>
@@ -744,7 +754,7 @@ $reservations_result->data_seek(0); // Reset again for display
                                 <div class="room-name"><?php echo htmlspecialchars($booking['room_name']); ?></div>
                                 <span class="room-type"><?php echo htmlspecialchars($booking['room_type']); ?></span>
                                 <div style="font-size: 12px; color: var(--gray); margin-top: 5px;">
-                                    <i class="fas fa-user-friends"></i> <?php echo $booking['guest_count']; ?> guest(s)
+                                    <i class="fas fa-money-bill-wave"></i> ₱<?php echo number_format($booking['price'], 2); ?>/night
                                 </div>
                             </td>
                             <td>
@@ -763,9 +773,6 @@ $reservations_result->data_seek(0); // Reset again for display
                                 <div style="font-weight: 600; color: var(--primary);">
                                     <?php echo $booking['guest_count']; ?> person(s)
                                 </div>
-                                <div style="font-size: 12px; color: var(--gray);">
-                                    Room capacity: <?php echo $booking['capacity']; ?>
-                                </div>
                             </td>
                             <td>
                                 <div class="amount-cell">₱<?php echo number_format($total, 2); ?></div>
@@ -777,6 +784,16 @@ $reservations_result->data_seek(0); // Reset again for display
                                 </span>
                             </td>
                             <td>
+                                <div class="action-btns">
+                                    <a href="guest_viewbooking.php?id=<?php echo $booking['id']; ?>" class="action-btn btn-view">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <?php if ($show_cancel): ?>
+                                    <button class="action-btn btn-cancel" onclick="cancelBooking(<?php echo $booking['id']; ?>, this)">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                         </tr>
                         <?php endwhile; ?>
@@ -802,7 +819,7 @@ $reservations_result->data_seek(0); // Reset again for display
         </div>
     </div>
 
-   <script>
+    <script>
     // Filter Bookings
     function filterBookings(status) {
         // Update active filter button
@@ -823,144 +840,37 @@ $reservations_result->data_seek(0); // Reset again for display
         });
     }
     
-    // Cancel Booking - FIXED VERSION
+    // Cancel Booking - SIMPLE VERSION
     function cancelBooking(bookingId, element) {
-        // Get the button element
-        const btn = element;
-        
-        if (confirm('⚠️ Are you sure you want to cancel this booking?\n\n• Cancellation fees may apply\n• Refunds may take 5-10 business days\n• This action cannot be undone')) {
+        if (confirm('Are you sure you want to cancel this booking?\n\nThis action cannot be undone.')) {
             // Show loading
+            const btn = element;
             const originalHTML = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
             btn.disabled = true;
             
-            // Create form data
-            const formData = new FormData();
-            formData.append('booking_id', bookingId);
-            
-            // Send AJAX request to cancel_booking.php
-            fetch('cancel_booking.php', {
-                method: 'POST',
-                body: formData,
-                credentials: 'same-origin'
-            })
-            .then(response => {
-                console.log('Response status:', response.status);
-                return response.text().then(text => {
-                    console.log('Response text:', text);
-                    try {
-                        return JSON.parse(text);
-                    } catch (e) {
-                        console.error('JSON parse error:', e);
-                        throw new Error('Invalid JSON response: ' + text);
-                    }
-                });
-            })
-            .then(data => {
-                console.log('Parsed data:', data);
-                if (data.success) {
-                    let message = '✅ Booking cancelled successfully!\n';
-                    if (data.cancellation_fee > 0) {
-                        message += `Cancellation fee: ₱${parseFloat(data.cancellation_fee).toFixed(2)}\n`;
-                    }
-                    if (data.refund_amount > 0) {
-                        message += `Refund amount: ₱${parseFloat(data.refund_amount).toFixed(2)}\n`;
-                    }
-                    
-                    alert(message);
-                    
-                    // Update the UI
-                    updateBookingRow(bookingId, data, btn);
-                    
-                } else {
-                    alert('❌ Error: ' + data.message);
-                    btn.innerHTML = originalHTML;
-                    btn.disabled = false;
-                }
-            })
-            .catch(error => {
-                console.error('Fetch error:', error);
-                alert('❌ Error processing request. Please try again or contact support.');
-                btn.innerHTML = originalHTML;
-                btn.disabled = false;
-            });
+            // Redirect to cancellation page
+            window.location.href = 'guest_cancellooking.php?id=' + bookingId;
         }
     }
     
-    // Function to update booking row
-    function updateBookingRow(bookingId, data, button) {
-        const row = button.closest('tr');
-        
-        if (row) {
-            // Update status
-            const statusCell = row.querySelector('.status');
-            statusCell.textContent = 'Cancelled';
-            statusCell.className = 'status cancelled';
-            row.setAttribute('data-status', 'cancelled');
-            
-            // Update button
-            button.innerHTML = '<i class="fas fa-ban"></i> Cancelled';
-            button.disabled = true;
-            button.style.opacity = '0.5';
-            button.style.cursor = 'not-allowed';
-            
-            // Add cancellation fee display if applicable
-            if (data.cancellation_fee > 0) {
-                const amountCell = row.querySelector('td:nth-child(6)');
-                const existingFee = amountCell.querySelector('.cancellation-fee');
-                if (!existingFee) {
-                    const feeDiv = document.createElement('div');
-                    feeDiv.className = 'cancellation-fee';
-                    feeDiv.style.cssText = 'font-size: 11px; color: #e74c3c; background: #f8d7da; padding: 2px 8px; border-radius: 10px; margin-top: 5px; display: inline-block;';
-                    feeDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> Fee: ₱${parseFloat(data.cancellation_fee).toFixed(2)}`;
-                    amountCell.appendChild(feeDiv);
-                }
-            }
-            
-            // Update stats
-            updateStats();
-        }
-    }
-    
-    // Update statistics
-    function updateStats() {
-        const cancelledStat = document.querySelector('.stat-card:nth-child(4) .stat-number');
-        const confirmedStat = document.querySelector('.stat-card:nth-child(3) .stat-number');
-        
-        if (cancelledStat) {
-            let current = parseInt(cancelledStat.textContent) || 0;
-            cancelledStat.textContent = current + 1;
-        }
-        
-        if (confirmedStat) {
-            let current = parseInt(confirmedStat.textContent) || 0;
-            if (current > 0) {
-                confirmedStat.textContent = current - 1;
-            }
-        }
-    }
-    
-    // Auto-trigger filter on page load if URL has filter parameter
+    // Auto-trigger filter on page load
     document.addEventListener('DOMContentLoaded', function() {
         const urlParams = new URLSearchParams(window.location.search);
         const filter = urlParams.get('filter');
-        if (filter && ['pending', 'confirmed', 'cancelled', 'completed'].includes(filter)) {
-            // Trigger click on corresponding filter button
+        if (filter && ['pending', 'confirmed', 'cancelled', 'checked_in'].includes(filter)) {
             const filterBtn = document.querySelector(`.filter-btn[onclick*="${filter}"]`);
             if (filterBtn) {
                 filterBtn.click();
             }
         }
-        
-        // Debug: Check if cancel buttons are working
-        console.log('Page loaded. Cancel buttons:', document.querySelectorAll('.btn-cancel').length);
     });
-</script>
+    </script>
 </body>
 </html>
 <?php 
 // Close database connections
-if (isset($stmt)) $stmt->close();
-if (isset($stmt2)) $stmt2->close();
+$stmt->close();
+$stmt2->close();
 $conn->close();
 ?>

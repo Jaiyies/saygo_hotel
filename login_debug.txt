@@ -1,0 +1,120 @@
+{"success":true,"message":"Login successful!","user_type":"guest","redirect":"guest_dashboard.php","debug":""}=== LOGIN DEBUG ===
+Time: 2026-01-13 17:11:55
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:12:00
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:12:27
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:12:52
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:13:29
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:17:23
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:17:34
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:18:56
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:19:07
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:19:55
+Login type: guest
+Session ID: ia3md5vecffhe8r3rk92deplju
+=== LOGIN DEBUG ===
+Time: 2026-01-13 17:22:05
+Login type: guest
+Session ID: 3nhvjthgk3epvphhf2hsfpb3r9
+=== LOGIN DEBUG ===
+Time: 2026-01-13 23:20:08
+Login type: guest
+Session ID: 9oknchip1p2mr1e54no8lng3v9
+=== LOGIN DEBUG ===
+Time: 2026-01-13 23:20:58
+Login type: admin
+Session ID: 9oknchip1p2mr1e54no8lng3v9
+=== LOGIN DEBUG ===
+Time: 2026-01-13 23:21:03
+Login type: admin
+Session ID: 9oknchip1p2mr1e54no8lng3v9
+=== LOGIN DEBUG ===
+Time: 2026-01-14 13:01:59
+Login type: guest
+Session ID: opj4fh68ijv4qdf9otcfa8dmbh
+=== LOGIN DEBUG ===
+Time: 2026-01-19 19:38:57
+Login type: guest
+Session ID: eajkum5bm6atii0923hohbt0u9
+=== LOGIN DEBUG ===
+Time: 2026-01-19 19:39:33
+Login type: guest
+Session ID: eajkum5bm6atii0923hohbt0u9
+=== LOGIN DEBUG ===
+Time: 2026-01-19 19:40:04
+Login type: admin
+Session ID: eajkum5bm6atii0923hohbt0u9
+=== LOGIN DEBUG ===
+Time: 2026-01-19 19:41:09
+Login type: guest
+Session ID: eajkum5bm6atii0923hohbt0u9
+=== LOGIN DEBUG ===
+Time: 2026-01-21 13:26:27
+Login type: admin
+Session ID: 104ag45kallheu5svruv2g5oft
+=== LOGIN DEBUG ===
+Time: 2026-01-21 13:44:54
+Login type: guest
+Session ID: 104ag45kallheu5svruv2g5oft
+=== LOGIN DEBUG ===
+Time: 2026-01-21 14:07:56
+Login type: guest
+Session ID: 104ag45kallheu5svruv2g5oft
+=== LOGIN DEBUG ===
+Time: 2026-01-21 14:08:17
+Login type: guest
+Session ID: 104ag45kallheu5svruv2g5oft
+=== LOGIN DEBUG ===
+Time: 2026-01-21 14:35:57
+Login type: admin
+Session ID: 104ag45kallheu5svruv2g5oft
+=== LOGIN DEBUG ===
+Time: 2026-01-21 14:46:41
+Login type: guest
+Session ID: 104ag45kallheu5svruv2g5oft
+=== LOGIN DEBUG ===
+Time: 2026-01-21 21:09:42
+Login type: guest
+Session ID: 5sc3694cqitmpii6n0ghjd24m0
+=== LOGIN DEBUG ===
+Time: 2026-01-21 21:09:45
+Login type: guest
+Session ID: 5sc3694cqitmpii6n0ghjd24m0
+=== LOGIN DEBUG ===
+Time: 2026-01-21 21:09:51
+Login type: guest
+Session ID: 5sc3694cqitmpii6n0ghjd24m0
+=== LOGIN DEBUG ===
+Time: 2026-01-21 21:10:02
+Login type: guest
+Session ID: 5sc3694cqitmpii6n0ghjd24m0
+=== LOGIN DEBUG ===
+Time: 2026-01-21 21:10:04
+Login type: guest
+Session ID: 5sc3694cqitmpii6n0ghjd24m0

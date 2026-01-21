@@ -61,7 +61,7 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAYGO HOTEL - Premium Accommodations</title>
     <meta name="description" content="Experience premium luxury at SAYGO HOTEL with exquisite suites, spa facilities, and fine dining. Book your exceptional stay today.">
-    <meta name="keywords" content="premium hotel, SAYGO, luxury suites, Manila hotel, fine dining, booking">
+    <meta name="keywords" content="premium hotel, SAYGO HOTEL, luxury suites, Manila hotel, fine dining, booking">
     <meta property="og:title" content="SAYGO HOTEL - Premium Accommodations">
     <meta property="og:description" content="Enjoy exquisite suites, fine dining, and world-class amenities in the heart of Manila.">
     <meta property="og:image" content="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80">
@@ -1206,7 +1206,7 @@ $conn->close();
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> SAYGO HOTEL. All rights reserved.<?php echo count($rooms); ?></p>
+                <p>&copy; <?php echo date('Y'); ?>  SAYGO HOTEL. All rights reserved.<?php echo count($rooms); ?></p>
             </div>
         </div>
     </footer>

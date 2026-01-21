@@ -1,5 +1,5 @@
 <?php
-// reports.php - WITH GRAPHS FIXED
+// reports.php - WITH GRAPHS FIXED AND EXCEL EXPORT
 session_start();
 if (!isset($_SESSION['user_type']) || $_SESSION['user_type'] !== 'admin') {
     header("Location: index.php");
@@ -7,6 +7,187 @@ if (!isset($_SESSION['user_type']) || $_SESSION['user_type'] !== 'admin') {
 }
 
 include 'db.php';
+
+// Check if Excel export is requested
+if (isset($_GET['export_excel'])) {
+    // Set Excel headers
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="SAYGO_Hotel_Report_' . date('Y-m-d') . '.csv"');
+    
+    // Create output stream
+    $output = fopen('php://output', 'w');
+    
+    // Set BOM for UTF-8
+    fwrite($output, "\xEF\xBB\xBF");
+    
+    // Get date range
+    $date_from = isset($_GET['date_from']) ? $_GET['date_from'] : date('Y-m-d', strtotime('-30 days'));
+    $date_to = isset($_GET['date_to']) ? $_GET['date_to'] : date('Y-m-d');
+    
+    // Get summary data
+    $total_revenue = $conn->query("
+        SELECT SUM(total_price) as total 
+        FROM reservations 
+        WHERE status IN ('confirmed', 'checked_in', 'checked_out')
+        AND created_at BETWEEN '$date_from' AND '$date_to 23:59:59'
+    ")->fetch_assoc()['total'] ?? 0;
+    
+    $total_bookings = $conn->query("
+        SELECT COUNT(*) as total 
+        FROM reservations 
+        WHERE created_at BETWEEN '$date_from' AND '$date_to 23:59:59'
+        AND status IN ('confirmed', 'checked_in', 'checked_out')
+    ")->fetch_assoc()['total'] ?? 0;
+    
+    $avg_booking_value = $total_bookings > 0 ? $total_revenue / $total_bookings : 0;
+    
+    // Write report header
+    fputcsv($output, ['SAYGO HOTEL - ANALYTICS REPORT']);
+    fputcsv($output, ['Generated:', date('F j, Y g:i A')]);
+    fputcsv($output, ['Period:', date('F j, Y', strtotime($date_from)) . ' to ' . date('F j, Y', strtotime($date_to))]);
+    fputcsv($output, []); // Empty row
+    
+    // Write summary
+    fputcsv($output, ['SUMMARY']);
+    fputcsv($output, ['Metric', 'Value']);
+    fputcsv($output, ['Total Revenue', '₱' . number_format($total_revenue, 2)]);
+    fputcsv($output, ['Total Bookings', $total_bookings]);
+    fputcsv($output, ['Average Booking Value', '₱' . number_format($avg_booking_value, 2)]);
+    fputcsv($output, []); // Empty row
+    
+    // Room Type Performance
+    $room_occupancy_export = $conn->query("
+        SELECT rm.room_type, 
+               COUNT(r.id) as bookings,
+               AVG(rm.price) as avg_price,
+               SUM(r.total_price) as total_revenue
+        FROM rooms rm
+        LEFT JOIN reservations r ON rm.id = r.room_id 
+            AND r.status IN ('confirmed', 'checked_in', 'checked_out')
+            AND r.created_at BETWEEN '$date_from' AND '$date_to 23:59:59'
+        GROUP BY rm.room_type
+        ORDER BY bookings DESC
+    ");
+    
+    fputcsv($output, ['ROOM TYPE PERFORMANCE']);
+    fputcsv($output, ['Room Type', 'Bookings', 'Average Price', 'Total Revenue', 'Market Share %']);
+    
+    if ($room_occupancy_export->num_rows > 0) {
+        $room_occupancy_export->data_seek(0);
+        $total_revenue_by_type = 0;
+        $rooms_data = [];
+        while($room = $room_occupancy_export->fetch_assoc()) {
+            $rooms_data[] = $room;
+            $total_revenue_by_type += $room['total_revenue'];
+        }
+        
+        foreach($rooms_data as $room) {
+            $share = $total_revenue_by_type > 0 ? ($room['total_revenue'] / $total_revenue_by_type) * 100 : 0;
+            fputcsv($output, [
+                ucfirst($room['room_type']),
+                $room['bookings'],
+                '₱' . number_format($room['avg_price'], 2),
+                '₱' . number_format($room['total_revenue'] ?? 0, 2),
+                number_format($share, 1) . '%'
+            ]);
+        }
+    }
+    fputcsv($output, []); // Empty row
+    
+    // Booking Status Distribution
+    $status_distribution_export = $conn->query("
+        SELECT status, COUNT(*) as count
+        FROM reservations 
+        WHERE created_at BETWEEN '$date_from' AND '$date_to 23:59:59'
+        GROUP BY status
+    ");
+    
+    fputcsv($output, ['BOOKING STATUS DISTRIBUTION']);
+    fputcsv($output, ['Status', 'Count']);
+    
+    if ($status_distribution_export->num_rows > 0) {
+        $status_distribution_export->data_seek(0);
+        while($row = $status_distribution_export->fetch_assoc()) {
+            fputcsv($output, [
+                ucfirst(str_replace('_', ' ', $row['status'])),
+                $row['count']
+            ]);
+        }
+    }
+    fputcsv($output, []); // Empty row
+    
+    // Top Guests
+    $top_guests_export = $conn->query("
+        SELECT g.name, g.email, 
+               COUNT(r.id) as booking_count,
+               SUM(r.total_price) as total_spent
+        FROM guests g
+        LEFT JOIN reservations r ON g.id = r.guest_id
+        WHERE r.created_at BETWEEN '$date_from' AND '$date_to 23:59:59'
+        AND r.status IN ('confirmed', 'checked_in', 'checked_out')
+        GROUP BY g.id
+        HAVING total_spent > 0
+        ORDER BY total_spent DESC
+        LIMIT 10
+    ");
+    
+    fputcsv($output, ['TOP GUESTS BY SPENDING']);
+    fputcsv($output, ['Rank', 'Guest Name', 'Email', 'Bookings', 'Total Spent', 'Avg Per Booking', 'Customer Value']);
+    
+    if ($top_guests_export->num_rows > 0) {
+        $counter = 1;
+        $top_guests_export->data_seek(0);
+        while($guest = $top_guests_export->fetch_assoc()) {
+            $avg_per_booking = $guest['booking_count'] > 0 ? $guest['total_spent'] / $guest['booking_count'] : 0;
+            
+            // Determine customer value
+            $customer_value = 'Standard';
+            if ($guest['total_spent'] > 1000) {
+                $customer_value = 'VIP';
+            } elseif ($guest['total_spent'] > 500) {
+                $customer_value = 'Regular';
+            }
+            
+            fputcsv($output, [
+                $counter,
+                $guest['name'],
+                $guest['email'],
+                $guest['booking_count'],
+                '₱' . number_format($guest['total_spent'], 2),
+                '₱' . number_format($avg_per_booking, 2),
+                $customer_value
+            ]);
+            $counter++;
+        }
+    }
+    
+    // Revenue Trend (last part)
+    fputcsv($output, []); // Empty row
+    fputcsv($output, ['REVENUE TREND']);
+    fputcsv($output, ['Date', 'Revenue']);
+    
+    $revenue_export = $conn->query("
+        SELECT DATE(r.created_at) as date, SUM(r.total_price) as revenue
+        FROM reservations r 
+        WHERE r.status IN ('confirmed', 'checked_in', 'checked_out') 
+        AND r.created_at BETWEEN '$date_from' AND '$date_to 23:59:59'
+        GROUP BY DATE(r.created_at)
+        ORDER BY date
+    ");
+    
+    if ($revenue_export->num_rows > 0) {
+        $revenue_export->data_seek(0);
+        while($row = $revenue_export->fetch_assoc()) {
+            fputcsv($output, [
+                date('M j, Y', strtotime($row['date'])),
+                '₱' . number_format($row['revenue'], 2)
+            ]);
+        }
+    }
+    
+    fclose($output);
+    exit();
+}
 
 // Set default date range (last 30 days)
 $date_from = date('Y-m-d', strtotime('-30 days'));
@@ -520,9 +701,11 @@ $top_guests = $conn->query("
             <div class="top-bar">
                 <h1><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
                 <div style="display: flex; gap: 10px;">
-                    <button class="btn btn-success" onclick="exportToExcel()">
+                    <!-- PALITAN ANG BUTTON - GAGAWIN NATING DIRECT LINK -->
+                    <a href="?export_excel=1&date_from=<?php echo $date_from; ?>&date_to=<?php echo $date_to; ?>" 
+                       class="btn btn-success">
                         <i class="fas fa-file-excel"></i> Export to Excel
-                    </button>
+                    </a>
                 </div>
             </div>
             
@@ -899,6 +1082,15 @@ $top_guests = $conn->query("
         document.getElementById('date_from').value = lastMonthStr;
         document.getElementById('date_to').value = today;
         document.getElementById('reportFilter').submit();
+    }
+    
+    // Optional: Add confirmation before export
+    function exportToExcel() {
+        if (confirm('Export report to Excel?\nThis will download a CSV file.')) {
+            const date_from = document.getElementById('date_from').value;
+            const date_to = document.getElementById('date_to').value;
+            window.location.href = '?export_excel=1&date_from=' + date_from + '&date_to=' + date_to;
+        }
     }
     </script>
 </body>
